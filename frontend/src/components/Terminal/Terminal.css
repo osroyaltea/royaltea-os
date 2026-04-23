@@ -1,0 +1,224 @@
+/**
+ * Terminal Component Styles
+ */
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(100, 200, 255, 0.3);
+  font-family: "Courier New", monospace;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+}
+
+.terminal-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(100, 200, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.terminal-status {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+.terminal-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  line-height: 1.6;
+}
+
+.terminal-line {
+  margin-bottom: 0.5rem;
+}
+
+.terminal-line pre {
+  margin: 0;
+  font-family: inherit;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.terminal-command {
+  color: rgba(100, 200, 255, 0.9);
+}
+
+.terminal-command pre {
+  font-weight: 600;
+}
+
+.terminal-output {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.terminal-input-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(100, 200, 255, 0.2);
+  position: relative;
+}
+
+.terminal-input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.terminal-prompt {
+  color: rgba(100, 200, 255, 0.9);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.terminal-input {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+.terminal-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Custom scrollbar for terminal */
+.terminal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+  background: rgba(100, 200, 255, 0.3);
+  border-radius: 3px;
+}
+
+.terminal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 200, 255, 0.5);
+}
+
+/* ── Light Mode (terminal stays dark for readability) ────────────── */
+
+[data-theme="light"] .terminal {
+  background: var(--t-terminal-bg);
+  border-color: var(--t-terminal-bd);
+  color: rgba(220, 232, 255, 0.92);
+}
+
+[data-theme="light"] .terminal-header {
+  background: var(--t-terminal-hd);
+  border-bottom-color: var(--t-terminal-bd);
+}
+
+[data-theme="light"] .terminal-title {
+  color: var(--t-accent);
+}
+
+[data-theme="light"] .terminal-input-form {
+  background: var(--t-terminal-hd);
+  border-top-color: var(--t-terminal-bd);
+}
+
+[data-theme="light"] .terminal-prompt {
+  color: var(--t-accent);
+}
+
+[data-theme="light"] .terminal-command {
+  color: rgba(120, 200, 255, 0.95);
+}
+
+[data-theme="light"] .terminal-content::-webkit-scrollbar-track {
+  background: rgba(10, 18, 32, 0.6);
+}
+
+[data-theme="light"] .terminal-content::-webkit-scrollbar-thumb {
+  background: rgba(27, 82, 192, 0.4);
+}
+
+/* ── Autocomplete Suggestions ────────────────────────────────────── */
+
+.terminal-suggestions {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  background: rgba(8, 16, 30, 0.97);
+  border: 1px solid rgba(100, 200, 255, 0.25);
+  border-radius: 4px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.terminal-suggestion-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  transition: background 80ms;
+}
+
+.terminal-suggestion-item:hover,
+.terminal-suggestion-item--active {
+  background: rgba(100, 200, 255, 0.12);
+}
+
+.terminal-suggestion-alias {
+  color: rgba(100, 200, 255, 0.95);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 10ch;
+}
+
+.terminal-suggestion-desc {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Light mode overrides */
+[data-theme="light"] .terminal-suggestions {
+  background: rgba(8, 16, 30, 0.98);
+  border-color: rgba(100, 200, 255, 0.3);
+}
+
+[data-theme="light"] .terminal-suggestion-item:hover,
+[data-theme="light"] .terminal-suggestion-item--active {
+  background: rgba(100, 200, 255, 0.15);
+}

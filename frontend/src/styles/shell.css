@@ -1,0 +1,496 @@
+/**
+ * SERVICE OS — Shell Design System
+ * RoyalTea Brand Pass — Premium, soulful, urban luxury aesthetic.
+ */
+
+/* ── Fonts ─────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Theme Variables ───────────────────────────────────────────── */
+
+/* Dark theme (default) — RoyalTea palette */
+:root {
+  --t-bg-a:          #0B0B0B;
+  --t-bg-b:          #0f0f0f;
+  --t-surface-1:     rgba(26, 26, 26, 0.95);
+  --t-surface-2:     rgba(30, 30, 30, 0.70);
+  --t-surface-3:     rgba(36, 36, 36, 0.50);
+  --t-border:        rgba(198, 165, 107, 0.12);
+  --t-border-strong: rgba(198, 165, 107, 0.28);
+  --t-text:          #EAE6DF;
+  --t-text-muted:    rgba(234, 230, 223, 0.55);
+  --t-text-faint:    rgba(234, 230, 223, 0.28);
+  --t-accent:        #C6A56B;
+  --t-accent-muted:  rgba(198, 165, 107, 0.08);
+  --t-accent-border: rgba(198, 165, 107, 0.35);
+  --t-success:       rgba(160, 196, 140, 0.90);
+  --t-error:         rgba(210, 100, 90, 0.90);
+  --t-error-bg:      rgba(210, 100, 90, 0.08);
+  --t-error-border:  rgba(210, 100, 90, 0.32);
+  --t-menu-bg:       #080808;
+  --t-nav-bg:        rgba(8, 8, 8, 0.92);
+  --t-scanline-op:   0;
+  --t-ambient-op:    0.35;
+  --t-grid-op:       0.10;
+  --t-card-bg:       rgba(26, 26, 26, 0.90);
+  --t-card-hover:    rgba(32, 28, 24, 0.95);
+  --t-input-bg:      rgba(20, 20, 20, 0.80);
+  --t-modal-bg:      rgba(11, 11, 11, 0.97);
+  --t-terminal-bg:   rgba(0, 0, 0, 0.90);
+  --t-terminal-hd:   rgba(0, 0, 0, 0.60);
+  --t-terminal-bd:   rgba(198, 165, 107, 0.28);
+  --t-btn-bg:        linear-gradient(135deg, #b8944e 0%, #d4b47a 100%);
+  --t-btn-hover:     linear-gradient(135deg, #c6a56b 0%, #dcc080 100%);
+  --t-gradient-h1:   linear-gradient(135deg, #C6A56B 0%, #EAE6DF 100%);
+  --t-phase-cur:     rgba(198, 165, 107, 0.10);
+  --t-phase-cur-bd:  rgba(198, 165, 107, 0.38);
+  --t-phase-past:    rgba(30, 30, 30, 0.40);
+  --t-phase-past-bd: rgba(160, 196, 140, 0.28);
+
+  /* RoyalTea semantic aliases used by internal views */
+  --rt-gold:         #C6A56B;
+  --rt-gold-muted:   rgba(198, 165, 107, 0.08);
+  --rt-gold-border:  rgba(198, 165, 107, 0.28);
+  --rt-bg:           #0B0B0B;
+  --rt-surface:      #1A1A1A;
+  --rt-surface-2:    #222222;
+  --rt-text:         #EAE6DF;
+  --rt-text-muted:   rgba(234, 230, 223, 0.50);
+  --rt-border:       rgba(198, 165, 107, 0.15);
+  --rt-border-strong:rgba(198, 165, 107, 0.30);
+  --rt-success:      #7aab6a;
+  --rt-error:        #c46050;
+  --rt-warn:         #b8944e;
+}
+
+/* Light theme — warm parchment */
+[data-theme="light"] {
+  --t-bg-a:          #F5F0E8;
+  --t-bg-b:          #EDE8DF;
+  --t-surface-1:     rgba(240, 234, 222, 0.95);
+  --t-surface-2:     rgba(232, 226, 214, 0.80);
+  --t-surface-3:     rgba(224, 218, 206, 0.60);
+  --t-border:        rgba(90, 31, 46, 0.14);
+  --t-border-strong: rgba(90, 31, 46, 0.28);
+  --t-text:          #1A0F0A;
+  --t-text-muted:    rgba(26, 15, 10, 0.55);
+  --t-text-faint:    rgba(26, 15, 10, 0.32);
+  --t-accent:        #8B6A2E;
+  --t-accent-muted:  rgba(139, 106, 46, 0.10);
+  --t-accent-border: rgba(139, 106, 46, 0.32);
+  --t-success:       rgba(60, 120, 50, 0.90);
+  --t-error:         rgba(160, 40, 40, 0.90);
+  --t-error-bg:      rgba(160, 40, 40, 0.07);
+  --t-error-border:  rgba(160, 40, 40, 0.28);
+  --t-menu-bg:       #E8E0D0;
+  --t-nav-bg:        rgba(232, 224, 208, 0.97);
+  --t-scanline-op:   0;
+  --t-ambient-op:    0.12;
+  --t-grid-op:       0;
+  --t-card-bg:       rgba(240, 234, 222, 0.90);
+  --t-card-hover:    rgba(232, 226, 214, 0.95);
+  --t-input-bg:      rgba(228, 222, 210, 0.80);
+  --t-modal-bg:      rgba(245, 240, 232, 0.98);
+  --t-terminal-bg:   rgba(10, 8, 6, 0.96);
+  --t-terminal-hd:   rgba(6, 4, 2, 0.80);
+  --t-terminal-bd:   rgba(139, 106, 46, 0.32);
+  --t-btn-bg:        linear-gradient(135deg, #7a5a20 0%, #9a7a40 100%);
+  --t-btn-hover:     linear-gradient(135deg, #8B6A2E 0%, #a88840 100%);
+  --t-gradient-h1:   linear-gradient(135deg, #8B6A2E 0%, #1A0F0A 100%);
+  --t-phase-cur:     rgba(139, 106, 46, 0.10);
+  --t-phase-cur-bd:  rgba(139, 106, 46, 0.36);
+  --t-phase-past:    rgba(200, 194, 182, 0.40);
+  --t-phase-past-bd: rgba(60, 120, 50, 0.28);
+
+  --rt-gold:         #8B6A2E;
+  --rt-gold-muted:   rgba(139, 106, 46, 0.08);
+  --rt-gold-border:  rgba(139, 106, 46, 0.28);
+  --rt-bg:           #F5F0E8;
+  --rt-surface:      #EDE8DF;
+  --rt-surface-2:    #E5DFD5;
+  --rt-text:         #1A0F0A;
+  --rt-text-muted:   rgba(26, 15, 10, 0.50);
+  --rt-border:       rgba(139, 106, 46, 0.15);
+  --rt-border-strong:rgba(139, 106, 46, 0.30);
+  --rt-success:      #3a7830;
+  --rt-error:        #a02828;
+  --rt-warn:         #7a5a20;
+}
+
+/* ── Enforcements ──────────────────────────────────────────────── */
+
+/* Soft radius — refined, not sharp */
+* {
+  border-radius: 0 !important;
+}
+
+/* ── Shell Root ────────────────────────────────────────────────── */
+
+.shell-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(198, 165, 107, 0.03), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(90, 31, 46, 0.04), transparent 30%),
+    linear-gradient(180deg, var(--t-bg-a), var(--t-bg-b));
+  color: var(--t-text);
+  font-family: 'Inter', 'General Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="light"] .shell-root {
+  background:
+    linear-gradient(180deg, var(--t-bg-a), var(--t-bg-b));
+}
+
+/* ── CRT Scanline Overlay ──────────────────────────────────────── */
+
+.shell-scanline-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(255, 255, 255, 0.025) 1px,
+    rgba(255, 255, 255, 0.025) 2px
+  );
+  mix-blend-mode: overlay;
+  opacity: var(--t-scanline-op);
+}
+
+/* ── Ambient Particle Layer ────────────────────────────────────── */
+
+.shell-ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  animation: shellAmbientFadeIn 1.4s ease-out both;
+  opacity: var(--t-ambient-op);
+}
+
+@keyframes shellAmbientFadeIn {
+  from { opacity: 0; }
+  to   { opacity: var(--t-ambient-op); }
+}
+
+.shell-ambient-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* shellAmbientFadeIn defined above */
+
+/* ── System Menu Bar (RVR-style fixed top chrome) ──────────────── */
+
+.shell-menu-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: var(--t-menu-bg);
+  border-bottom: 1px solid var(--t-border-strong);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--t-text-muted);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.shell-menu-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.shell-menu-bar-brand {
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  color: var(--t-accent);
+  font-family: 'Playfair Display', Georgia, serif;
+  text-transform: uppercase;
+}
+
+.shell-menu-bar-separator {
+  color: rgba(255, 255, 255, 0.22);
+  font-size: 8px;
+}
+
+.shell-menu-bar-meta {
+  color: rgba(255, 255, 255, 0.44);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.shell-menu-bar-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shell-menu-bar-clock {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+  font-size: 10px;
+  color: var(--t-text-muted);
+}
+
+.shell-menu-bar-date {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: rgba(240, 240, 240, 0.48);
+}
+
+.shell-menu-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shell-menu-bar-creator {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: rgba(240, 240, 240, 0.38);
+}
+
+/* ── Navigation (view switcher) ────────────────────────────────── */
+
+.shell-nav {
+  position: fixed;
+  top: 28px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  gap: 0;
+  background: var(--t-nav-bg);
+  border-bottom: 1px solid var(--t-border);
+  backdrop-filter: blur(8px);
+}
+
+.shell-nav-item {
+  padding: 0.75rem 1.4rem;
+  background: transparent;
+  border: none;
+  color: var(--t-text-muted);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.18s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.shell-nav-item:hover {
+  color: var(--t-accent);
+  background: var(--t-accent-muted);
+}
+
+.shell-nav-item.active {
+  color: var(--t-accent);
+  border-bottom-color: var(--t-accent);
+  background: var(--t-accent-muted);
+}
+
+/* Theme toggle button in menu bar */
+.shell-theme-toggle {
+  background: transparent;
+  border: 1px solid var(--t-border-strong);
+  color: var(--t-text-muted);
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1.6;
+  margin-right: 10px;
+}
+
+.shell-theme-toggle:hover {
+  background: var(--t-accent-muted);
+  border-color: var(--t-accent-border);
+  color: var(--t-accent);
+}
+
+/* ── Viewport (below menu bar and nav) ─────────────────────────── */
+
+.shell-viewport {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 70px; /* Adjusted for menu bar + nav */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar (RVR-style) ──────────────────────────────── */
+
+.shell-root ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.shell-root ::-webkit-scrollbar-track {
+  background: var(--t-menu-bg);
+  border-left: 1px solid var(--t-border);
+}
+
+.shell-root ::-webkit-scrollbar-thumb {
+  background: var(--t-border-strong);
+}
+
+.shell-root ::-webkit-scrollbar-thumb:hover {
+  background: var(--t-accent-border);
+}
+
+/* ── Voltage Flicker Animation ─────────────────────────────────── */
+
+@keyframes shellVoltageFlicker {
+  0%, 94%, 100% { opacity: 1; }
+  95% { opacity: 0.92; }
+  96% { opacity: 0.96; }
+  97% { opacity: 0.88; }
+}
+
+/* ── Grid Background Pattern ───────────────────────────────────── */
+
+.shell-viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 42px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0 1px,
+      transparent 1px 42px
+    );
+  opacity: var(--t-grid-op);
+}
+
+.shell-viewport > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Ensure the inner DossierPage fills the viewport ───────────── */
+
+.shell-viewport .dossier-page {
+  height: 100%;
+  min-height: calc(100vh - 28px);
+}
+
+.shell-viewport .dossier-shell {
+  height: 100%;
+  min-height: calc(100vh - 28px);
+}
+
+/* ── Override the DossierPage's built-in top chrome ─────────────── */
+/* The shell provides its own menu bar, so we adjust the inner page */
+
+.shell-viewport .dossier-os-top-chrome {
+  top: 28px !important;
+}
+
+/* ─── Terminal wrapper — detach chrome ──────────────────────────────────── */
+
+.shell-terminal-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.shell-terminal-chrome-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.45);
+  border-bottom: 1px solid var(--rt-gold-border);
+  flex-shrink: 0;
+}
+
+.shell-terminal-chrome-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rt-gold);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.shell-terminal-detach-btn {
+  border: 1px solid var(--rt-gold-border);
+  background: var(--rt-gold-muted);
+  color: var(--rt-gold);
+  padding: 5px 11px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.shell-terminal-detach-btn:hover:not(:disabled) {
+  background: rgba(198, 165, 107, 0.14);
+  border-color: var(--t-accent);
+}
+
+.shell-terminal-detach-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.shell-terminal-reattach-btn {
+  border: 1px solid var(--rt-gold-border);
+  background: var(--rt-gold-muted);
+  color: var(--rt-gold);
+  padding: 7px 18px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background 0.15s;
+}
+
+.shell-terminal-reattach-btn:hover {
+  background: rgba(198, 165, 107, 0.16);
+}
+
+/* ─── Light mode ─────────────────────────────────────────────────────────── */
+
+[data-theme="light"] .shell-terminal-chrome-header {
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom-color: rgba(60, 150, 200, 0.2);
+}
+
+[data-theme="light"] .shell-terminal-detached-placeholder {
+  background: rgba(0, 0, 0, 0.55);
+}

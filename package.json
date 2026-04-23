@@ -1,0 +1,29 @@
+{
+  "name": "dossier-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DOSSIER OS - Creative Operations Operating System by LUCTHELEO",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "creative-operations",
+    "project-management",
+    "music-production",
+    "dossier"
+  ],
+  "author": "LUCTHELEO",
+  "license": "UNLICENSED"
+}

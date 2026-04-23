@@ -1,0 +1,439 @@
+/* RoyalTea — Chat-Style Intake Flow */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+.intake-root {
+  min-height: 100vh;
+  background: #0B0B0B;
+  color: #EAE6DF;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Top bar ── */
+.intake-topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: rgba(11,11,11,0.95);
+  border-bottom: 1px solid rgba(198,165,107,0.14);
+  backdrop-filter: blur(10px);
+}
+
+.intake-topbar-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #C6A56B;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.intake-topbar-step {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(234,230,223,0.35);
+}
+
+/* ── Progress bar ── */
+.intake-progress-bar {
+  position: fixed;
+  top: 56px; left: 0; right: 0;
+  z-index: 49;
+  height: 2px;
+  background: rgba(198,165,107,0.10);
+}
+
+.intake-progress-fill {
+  height: 100%;
+  background: #C6A56B;
+  transition: width 0.35s ease;
+}
+
+/* ── Main stage ── */
+.intake-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 80px;
+  min-height: 100vh;
+}
+
+.intake-card {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* ── Welcome screen ── */
+.intake-welcome-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: #C6A56B;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.intake-welcome-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #EAE6DF;
+  margin-bottom: 20px;
+}
+
+.intake-welcome-title em {
+  font-style: italic;
+  color: #C6A56B;
+}
+
+.intake-welcome-divider {
+  width: 36px;
+  height: 1px;
+  background: #C6A56B;
+  margin-bottom: 20px;
+}
+
+.intake-welcome-body {
+  font-size: 0.92rem;
+  color: rgba(234,230,223,0.55);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 36px;
+  max-width: 440px;
+}
+
+.intake-welcome-note {
+  font-size: 0.72rem;
+  color: rgba(234,230,223,0.28);
+  letter-spacing: 0.04em;
+  margin-top: 16px;
+}
+
+/* ── Question screen ── */
+.intake-question-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #C6A56B;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.intake-question-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 600;
+  color: #EAE6DF;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.intake-question-sub {
+  font-size: 0.82rem;
+  color: rgba(234,230,223,0.42);
+  margin-bottom: 32px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ── Inputs ── */
+.intake-input {
+  width: 100%;
+  background: #111111;
+  border: 1px solid rgba(198,165,107,0.18);
+  color: #EAE6DF;
+  padding: 14px 16px;
+  font-size: 1rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  transition: border-color 0.18s;
+  box-sizing: border-box;
+}
+
+.intake-input:focus {
+  outline: none;
+  border-color: rgba(198,165,107,0.55);
+}
+
+.intake-input::placeholder { color: rgba(234,230,223,0.22); }
+
+.intake-textarea {
+  width: 100%;
+  background: #111111;
+  border: 1px solid rgba(198,165,107,0.18);
+  color: #EAE6DF;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  resize: vertical;
+  min-height: 110px;
+  transition: border-color 0.18s;
+  box-sizing: border-box;
+  line-height: 1.7;
+}
+
+.intake-textarea:focus {
+  outline: none;
+  border-color: rgba(198,165,107,0.55);
+}
+
+.intake-textarea::placeholder { color: rgba(234,230,223,0.22); }
+
+/* ── Choice grid ── */
+.intake-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intake-choice {
+  background: #111111;
+  border: 1px solid rgba(198,165,107,0.14);
+  color: #EAE6DF;
+  padding: 16px 20px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: border-color 0.15s, background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.intake-choice:hover {
+  border-color: rgba(198,165,107,0.40);
+  background: #161616;
+}
+
+.intake-choice.selected {
+  border-color: #C6A56B;
+  background: rgba(198,165,107,0.06);
+}
+
+.intake-choice-dot {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(198,165,107,0.30);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intake-choice.selected .intake-choice-dot {
+  background: #C6A56B;
+  border-color: #C6A56B;
+}
+
+.intake-choice.selected .intake-choice-dot::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #0B0B0B;
+}
+
+.intake-choice-label { flex: 1; }
+.intake-choice-sub {
+  font-size: 0.72rem;
+  color: rgba(234,230,223,0.38);
+  margin-top: 2px;
+  display: block;
+}
+
+/* ── Reference URL input ── */
+.intake-ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.intake-ref-row {
+  display: flex;
+  gap: 8px;
+}
+
+.intake-ref-row .intake-input { flex: 1; }
+
+.intake-ref-remove {
+  background: none;
+  border: 1px solid rgba(196,96,80,0.30);
+  color: rgba(196,96,80,0.70);
+  padding: 0 12px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.intake-add-ref {
+  background: none;
+  border: 1px dashed rgba(198,165,107,0.20);
+  color: rgba(234,230,223,0.38);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'Inter', system-ui, sans-serif;
+  width: 100%;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.intake-add-ref:hover {
+  border-color: rgba(198,165,107,0.40);
+  color: #C6A56B;
+}
+
+/* ── Review screen ── */
+.intake-review-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #EAE6DF;
+  margin-bottom: 6px;
+}
+
+.intake-review-sub {
+  font-size: 0.82rem;
+  color: rgba(234,230,223,0.42);
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+
+.intake-review-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+}
+
+.intake-review-table tr {
+  border-bottom: 1px solid rgba(198,165,107,0.08);
+}
+
+.intake-review-table tr:last-child { border-bottom: none; }
+
+.intake-review-table td {
+  padding: 12px 0;
+  font-size: 0.84rem;
+  vertical-align: top;
+}
+
+.intake-review-table td:first-child {
+  color: rgba(234,230,223,0.40);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  width: 38%;
+  padding-right: 16px;
+  padding-top: 14px;
+}
+
+.intake-review-table td:last-child {
+  color: #EAE6DF;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* ── Navigation ── */
+.intake-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+.intake-btn-continue {
+  background: #C6A56B;
+  color: #0B0B0B;
+  border: none;
+  padding: 14px 32px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: opacity 0.18s;
+  flex: 1;
+}
+
+.intake-btn-continue:hover { opacity: 0.85; }
+.intake-btn-continue:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.intake-btn-back {
+  background: transparent;
+  color: rgba(234,230,223,0.40);
+  border: 1px solid rgba(198,165,107,0.14);
+  padding: 13px 20px;
+  font-size: 0.72rem;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.intake-btn-back:hover {
+  color: #C6A56B;
+  border-color: rgba(198,165,107,0.35);
+}
+
+/* ── Error ── */
+.intake-error {
+  font-size: 0.75rem;
+  color: #c46050;
+  margin-top: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Done screen ── */
+.intake-done {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.intake-done-icon {
+  font-size: 2.4rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.intake-done-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #C6A56B;
+  margin-bottom: 12px;
+}
+
+.intake-done-body {
+  font-size: 0.88rem;
+  color: rgba(234,230,223,0.50);
+  line-height: 1.8;
+  font-weight: 300;
+  max-width: 380px;
+  margin: 0 auto 32px;
+}
+
+@media (max-width: 480px) {
+  .intake-stage { padding: 90px 16px 60px; }
+  .intake-topbar { padding: 0 20px; }
+  .intake-btn-continue { padding: 13px 20px; }
+}

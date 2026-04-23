@@ -1,0 +1,278 @@
+/* RoyalTea — Booking Flow */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.booking-root {
+  min-height: 100vh;
+  background: #0B0B0B;
+  color: #EAE6DF;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 16px 80px;
+}
+
+.booking-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #C6A56B;
+  margin-bottom: 6px;
+}
+
+.booking-tagline {
+  font-size: 0.72rem;
+  color: rgba(234, 230, 223, 0.45);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 44px;
+}
+
+.booking-card {
+  background: #1A1A1A;
+  border: 1px solid rgba(198, 165, 107, 0.18);
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.booking-step-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #EAE6DF;
+  margin: 0 0 4px;
+}
+
+.booking-step-sub {
+  font-size: 0.8rem;
+  color: rgba(234, 230, 223, 0.45);
+  margin: 0 0 28px;
+  letter-spacing: 0.02em;
+}
+
+/* Progress dots */
+.booking-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 32px;
+}
+
+.booking-dot {
+  width: 24px;
+  height: 2px;
+  background: rgba(198, 165, 107, 0.18);
+  transition: background 0.2s;
+}
+
+.booking-dot.active { background: #C6A56B; }
+.booking-dot.done   { background: rgba(198, 165, 107, 0.50); }
+
+/* Form fields */
+.bf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.bf-field label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: rgba(234, 230, 223, 0.45);
+  font-weight: 500;
+}
+
+.bf-field input,
+.bf-field select,
+.bf-field textarea {
+  background: #111111;
+  border: 1px solid rgba(198, 165, 107, 0.18);
+  color: #EAE6DF;
+  padding: 11px 14px;
+  font-size: 0.9rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.18s;
+}
+
+.bf-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.bf-field input:focus,
+.bf-field select:focus,
+.bf-field textarea:focus {
+  outline: none;
+  border-color: rgba(198, 165, 107, 0.55);
+}
+
+/* Buttons */
+.bf-btn {
+  width: 100%;
+  padding: 13px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  margin-top: 8px;
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: opacity 0.18s;
+}
+
+.bf-btn-primary {
+  background: #C6A56B;
+  color: #0B0B0B;
+}
+
+.bf-btn-primary:hover { opacity: 0.88; }
+.bf-btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.bf-btn-ghost {
+  background: transparent;
+  color: rgba(234, 230, 223, 0.45);
+  border: 1px solid rgba(198, 165, 107, 0.18);
+  margin-top: 10px;
+}
+
+.bf-btn-ghost:hover {
+  border-color: rgba(198, 165, 107, 0.45);
+  color: #C6A56B;
+}
+
+/* Service grid */
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.service-option {
+  background: #111111;
+  border: 1px solid rgba(198, 165, 107, 0.14);
+  padding: 16px 14px;
+  cursor: pointer;
+  text-align: left;
+  color: #EAE6DF;
+  transition: border-color 0.15s;
+}
+
+.service-option:hover { border-color: rgba(198, 165, 107, 0.45); }
+
+.service-option.selected {
+  border-color: #C6A56B;
+  background: rgba(198, 165, 107, 0.06);
+}
+
+.service-option-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+  color: #EAE6DF;
+}
+
+.service-option-price {
+  font-size: 0.72rem;
+  color: #C6A56B;
+  letter-spacing: 0.04em;
+}
+
+/* Product grid */
+.product-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.product-option {
+  background: #111111;
+  border: 1px solid rgba(198, 165, 107, 0.14);
+  padding: 13px 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #EAE6DF;
+  transition: border-color 0.15s;
+}
+
+.product-option:hover { border-color: rgba(198, 165, 107, 0.45); }
+
+.product-option.selected {
+  border-color: #C6A56B;
+  background: rgba(198, 165, 107, 0.06);
+}
+
+.product-option-name { font-size: 0.88rem; font-weight: 500; }
+.product-option-price { font-size: 0.78rem; color: #C6A56B; }
+
+.product-check {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #C6A56B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: #C6A56B;
+}
+
+/* Confirmation summary */
+.confirm-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(198, 165, 107, 0.10);
+  font-size: 0.88rem;
+}
+
+.confirm-row:last-child { border-bottom: none; }
+.confirm-label { color: rgba(234, 230, 223, 0.45); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.confirm-value { color: #EAE6DF; font-weight: 500; text-align: right; max-width: 60%; }
+
+.confirm-success {
+  text-align: center;
+  padding: 24px 0;
+}
+
+.confirm-success-icon {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+}
+
+.confirm-success-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #C6A56B;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.confirm-success-sub {
+  font-size: 0.84rem;
+  color: rgba(234, 230, 223, 0.55);
+  line-height: 1.6;
+}
+
+.error-msg {
+  color: #c46050;
+  font-size: 0.8rem;
+  margin-top: 10px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .booking-card { padding: 24px 18px; }
+  .booking-brand { font-size: 1.6rem; }
+}

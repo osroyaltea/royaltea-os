@@ -1,0 +1,325 @@
+/**
+ * Objective Panel Styles
+ */
+
+.objective-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  min-height: 400px;
+}
+
+.objective-idle {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.objective-idle .objective-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.3;
+}
+
+.objective-idle .objective-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.objective-idle .objective-hint {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.objective-content {
+  max-width: 600px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.objective-content.status-active {
+  border-color: rgba(100, 200, 255, 0.3);
+}
+
+.objective-content.status-blocked {
+  border-color: rgba(255, 100, 100, 0.3);
+}
+
+.objective-content.status-complete {
+  border-color: rgba(100, 255, 100, 0.3);
+}
+
+.objective-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.objective-icon {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.status-active .objective-icon {
+  color: #64c8ff;
+}
+
+.status-blocked .objective-icon {
+  color: #ff6464;
+}
+
+.status-complete .objective-icon {
+  color: #64ff64;
+}
+
+.objective-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.objective-project {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1rem;
+}
+
+.objective-project .project-name {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.objective-progress {
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #64c8ff, #6495ff);
+  transition: width 0.3s ease;
+}
+
+.status-complete .progress-fill {
+  background: linear-gradient(90deg, #64ff64, #64c864);
+}
+
+.status-blocked .progress-fill {
+  background: linear-gradient(90deg, #ff6464, #c86464);
+}
+
+.progress-text {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: right;
+}
+
+.objective-description {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.objective-tasks {
+  margin-bottom: 1.5rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-checkbox {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.task-item.completed .task-checkbox {
+  color: #64ff64;
+}
+
+.task-item.incomplete .task-checkbox {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.task-item.completed .task-label {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.task-label {
+  flex: 1;
+}
+
+.objective-blockers {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 100, 100, 0.1);
+  border-left: 3px solid #ff6464;
+  border-radius: 4px;
+}
+
+.blockers-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ff6464;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.blocker-item {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.25rem;
+}
+
+.objective-next {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.next-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.next-action {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.status-active .next-action {
+  color: #64c8ff;
+}
+
+.status-complete .next-action {
+  color: #64ff64;
+}
+
+/* ── Light Mode ──────────────────────────────────────────────────── */
+
+[data-theme="light"] .objective-idle {
+  color: var(--t-text-muted);
+}
+
+[data-theme="light"] .objective-content {
+  background: var(--t-card-bg);
+  border-color: var(--t-border);
+}
+
+[data-theme="light"] .objective-content.status-active {
+  border-color: var(--t-accent-border);
+}
+
+[data-theme="light"] .objective-content.status-blocked {
+  border-color: var(--t-error-border);
+}
+
+[data-theme="light"] .objective-content.status-complete {
+  border-color: rgba(12, 118, 60, 0.36);
+}
+
+[data-theme="light"] .objective-title {
+  color: var(--t-text);
+}
+
+[data-theme="light"] .objective-project {
+  color: var(--t-text-muted);
+}
+
+[data-theme="light"] .objective-project .project-name {
+  color: var(--t-text);
+}
+
+[data-theme="light"] .progress-bar {
+  background: var(--t-border-strong);
+}
+
+[data-theme="light"] .progress-text {
+  color: var(--t-text-muted);
+}
+
+[data-theme="light"] .objective-description {
+  color: var(--t-text-muted);
+}
+
+[data-theme="light"] .task-item {
+  color: var(--t-text-muted);
+  border-bottom-color: var(--t-border);
+}
+
+[data-theme="light"] .status-active .objective-icon {
+  color: var(--t-accent);
+}
+
+[data-theme="light"] .task-item.completed .task-checkbox {
+  color: var(--t-success);
+}
+
+[data-theme="light"] .task-item.incomplete .task-checkbox {
+  color: var(--t-text-faint);
+}
+
+[data-theme="light"] .objective-blockers {
+  background: var(--t-error-bg);
+  border-left-color: var(--t-error);
+}
+
+[data-theme="light"] .blockers-title {
+  color: var(--t-error);
+}
+
+[data-theme="light"] .blocker-item {
+  color: var(--t-text-muted);
+}
+
+[data-theme="light"] .objective-next {
+  border-top-color: var(--t-border);
+}
+
+[data-theme="light"] .next-label {
+  color: var(--t-text-faint);
+}
+
+[data-theme="light"] .next-action {
+  color: var(--t-text);
+}
+
+[data-theme="light"] .status-active .next-action {
+  color: var(--t-accent);
+}
+
+[data-theme="light"] .status-complete .next-action {
+  color: var(--t-success);
+}
